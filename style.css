@@ -1,0 +1,274 @@
+/* =========================================
+   VARIÁVEIS DE CORES
+   ========================================= */
+   :root {
+    --azul-royal: #0055D4;
+    --azul-claro: #3399FF;
+    --preto-logo: #1A1A1A;
+    --cor-wpp: #25D366;
+    --cor-branco: #FFFFFF;
+  }
+  
+  /* =========================================
+     RESET E ESTILOS GERAIS
+     ========================================= */
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    /* Fundo base bem clarinho */
+    background: #EBF3FA;
+    color: var(--preto-logo);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  /* =========================================
+     EFEITO DE BRISA GELADA (LUZES NO FUNDO)
+     ========================================= */
+  .fundo-brisa {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+  }
+  
+  .luz-gelada {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: moverBrisa 12s infinite alternate ease-in-out;
+  }
+  
+  .luz-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(51, 153, 255, 0.4); /* Azul claro */
+    top: -50px;
+    left: -50px;
+  }
+  
+  .luz-2 {
+    width: 250px;
+    height: 250px;
+    background: rgba(0, 85, 212, 0.2); /* Azul royal */
+    bottom: 10%;
+    right: -50px;
+    animation-delay: -4s;
+  }
+  
+  .luz-3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(200, 240, 255, 0.8); /* Branco gelo */
+    top: 40%;
+    left: 20%;
+    animation-delay: -8s;
+  }
+  
+  @keyframes moverBrisa {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 60px) scale(1.1); }
+  }
+  
+  /* =========================================
+     ELEMENTOS DE FUNDO (Gelos e Neve)
+     ========================================= */
+  .fundo-elementos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .fundo-elementos span {
+    position: absolute;
+    opacity: 0.5;
+    animation: flutuar 8s infinite ease-in-out alternate;
+  }
+  
+  .fundo-elementos span:nth-child(1) { top: 10%; left: 10%; font-size: 30px; animation-delay: 0s; }
+  .fundo-elementos span:nth-child(2) { top: 20%; right: 15%; font-size: 40px; animation-delay: 2s; }
+  .fundo-elementos span:nth-child(3) { top: 60%; left: 5%; font-size: 25px; animation-delay: 4s; }
+  .fundo-elementos span:nth-child(4) { bottom: 15%; right: 10%; font-size: 35px; animation-delay: 1s; }
+  .fundo-elementos span:nth-child(5) { bottom: 5%; left: 20%; font-size: 20px; animation-delay: 3s; }
+  .fundo-elementos span:nth-child(6) { top: 40%; right: 5%; font-size: 45px; animation-delay: 5s; }
+  .fundo-elementos span:nth-child(7) { top: 80%; right: 30%; font-size: 28px; animation-delay: 2.5s; }
+  
+  @keyframes flutuar {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-25px) rotate(15deg); }
+  }
+  
+  /* =========================================
+     CONTAINER PRINCIPAL (EFEITO VIDRO FOSCO)
+     ========================================= */
+  .bio-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    /* Efeito Glassmorphism */
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0, 85, 212, 0.08);
+  }
+  
+  /* =========================================
+     ÁREA DA LOGO
+     ========================================= */
+  .logo-container {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto 24px;
+    display: flex;
+    justify-content: center;
+    /* Animação da logo flutuando */
+    animation: flutuarLogo 4s infinite ease-in-out alternate;
+  }
+  
+  .logo-container img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.12));
+  }
+  
+  @keyframes flutuarLogo {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-8px); }
+  }
+  
+  /* =========================================
+     TÍTULOS E TEXTOS
+     ========================================= */
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--preto-logo);
+    margin-bottom: 4px;
+  }
+  
+  .subtitulo {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 30px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* =========================================
+     BOTÕES
+     ========================================= */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Efeito de brilho ao passar o mouse no botão */
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+  }
+  
+  .btn:hover::after {
+    left: 100%;
+  }
+  
+  .btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+  
+  .btn svg { 
+    width: 22px; 
+    height: 22px; 
+    flex-shrink: 0; 
+    z-index: 2;
+  }
+  
+  /* Botão 1 - Site */
+  .btn-site {
+    background: linear-gradient(135deg, var(--azul-royal), var(--azul-claro));
+    color: #fff;
+  }
+  
+  /* Botão 2 - WhatsApp */
+  .btn-wpp {
+    background: var(--cor-wpp);
+    color: #fff;
+  }
+  
+  /* Botão 3 - Ebook */
+  .btn-ebook {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--azul-royal);
+    border: 2px solid var(--azul-royal);
+  }
+  
+  /* =========================================
+     RODAPÉ
+     ========================================= */
+  .rodape {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  /* =========================================
+     RESPONSIVIDADE (Celulares)
+     ========================================= */
+  @media (max-width: 480px) {
+    .bio-container {
+      padding: 30px 20px;
+      border-radius: 20px;
+    }
+    .logo-container {
+      max-width: 200px;
+    }
+    h1 {
+      font-size: 1.4rem;
+    }
+  }
